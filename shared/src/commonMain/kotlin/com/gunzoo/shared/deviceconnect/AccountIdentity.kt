@@ -87,5 +87,8 @@ data class AccountIdentitySnapshot(
 )
 
 private const val UNRESOLVED_SENTINEL = "device-connect-account-unresolved"
-private const val ACCOUNT_PROOF_LABEL = "gunzoo-device-connect-v2/account-proof"
-private const val ACCOUNT_SCOPE_LABEL = "gunzoo-device-connect-v2/account-scope"
+// DeviceConnect v2 wire-protocol domain separators. Preserved verbatim from upstream and
+// intentionally NOT rebranded: peers on the shared Listen Together relay must derive identical
+// account proofs and fingerprints, so these labels are a protocol contract, not app branding.
+private const val ACCOUNT_PROOF_LABEL = "metrolist-device-connect-v2/account-proof"
+private const val ACCOUNT_SCOPE_LABEL = "metrolist-device-connect-v2/account-scope"

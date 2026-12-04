@@ -2777,10 +2777,12 @@ internal fun sanitizeDeviceName(value: String): String =
         .replace(Regex("\\s+"), " ")
         .take(64)
 
+// AEAD additional-data label: a DeviceConnect v2 wire-protocol contract preserved verbatim from
+// upstream (not rebranded) so encrypted frames stay decryptable across peers on the shared relay.
 internal fun deviceConnectAad(
     type: String,
     seq: Long,
-): ByteArray = "gunzoo-device-connect-v2:$type:$seq".encodeToByteArray()
+): ByteArray = "metrolist-device-connect-v2:$type:$seq".encodeToByteArray()
 
 internal fun isHeartbeatExpired(
     lastReceivedAt: Long,
