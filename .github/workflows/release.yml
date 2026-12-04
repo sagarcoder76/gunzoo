@@ -1,0 +1,260 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stable-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+    name: Validate stable release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Resolve release version
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || {
+            echo "Stable release tags must use vMAJOR.MINOR.PATCH" >&2
+            exit 1
+          }
+
+          declared_version=""
+          while IFS='=' read -r key value; do
+            if [[ "$key" == "appVersion" ]]; then declared_version="$value"; break; fi
+          done < gradle.properties
+          test "$version" = "$declared_version" || {
+            echo "Release tag version $version does not match gradle.properties version $declared_version" >&2
+            exit 1
+          }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Validate release notes
+        shell: bash
+        env:
+          APP_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          bash .github/scripts/parse_changelog.sh "$APP_VERSION" docs/changelog.md > "$RUNNER_TEMP/release-notes.md"
+          version_code="$(sed -nE 's/^[[:space:]]*versionCode[[:space:]]*=[[:space:]]*([0-9]+)[[:space:]]*$/\1/p' androidApp/build.gradle.kts)"
+          [[ "$version_code" =~ ^[0-9]+$ ]] || {
+            echo "Could not read Android versionCode from androidApp/build.gradle.kts" >&2
+            exit 1
+          }
+          fastlane_notes="fastlane/metadata/android/en-US/changelogs/$version_code.txt"
+          test -s "$fastlane_notes" || {
+            echo "Missing or empty fastlane changelog: $fastlane_notes" >&2
+            exit 1
+          }
+
+      - name: Require prior verification
+        # Maintainers can skip the gate for an urgent release by setting this repository variable.
+        if: vars.SKIP_RELEASE_VERIFICATION != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/release_verification.py
+
+  android:
+    name: Android
+    needs: prepare
+    uses: ./.github/workflows/reusable-android-build.yml
+    permissions:
+      contents: read
+    with:
+      run-verification: false
+      variant: release
+      upload-artifact: true
+      artifact-name: release-android
+      require-signing: true
+      # Symbol upload stays off: it needs a Sentry organisation and project that
+      # belong to whoever is building. Set upload-sentry and provide
+      # SENTRY_AUTH_TOKEN, SENTRY_ORG and SENTRY_PROJECT to turn it on.
+      upload-sentry: false
+    secrets:
+      GRADLE_ENCRYPTION_KEY: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+      KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH || secrets.KEYSTORE }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+      LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
+      LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
+
+  android-izzy:
+    name: Android (IzzyOnDroid)
+    needs: prepare
+    uses: ./.github/workflows/reusable-android-build.yml
+    permissions:
+      contents: read
+    with:
+      run-verification: false
+      variant: izzy
+      upload-artifact: true
+      artifact-name: release-android-izzy
+      require-signing: true
+    # No Sentry or Lyprio secrets: the IzzyOnDroid APK must not carry them.
+    secrets:
+      GRADLE_ENCRYPTION_KEY: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+      KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH || secrets.KEYSTORE }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+
+  publish:
+    name: Publish stable release
+    needs: [prepare, android, android-izzy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Check out changelog
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts/parse_changelog.sh
+            docs/changelog.md
+          sparse-checkout-cone-mode: false
+
+      - name: Download release artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: release-*
+          path: release-assets
+          merge-multiple: true
+
+      - name: Validate and checksum release assets
+        shell: bash
+        env:
+          APP_VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          # The in-app updater looks for Gunzoo.apk first, so the release keeps
+          # that name; the IzzyOnDroid build and the R8 mapping ship alongside.
+          expected=(
+            "release-assets/Gunzoo.apk"
+            "release-assets/Gunzoo-izzy.apk"
+            "release-assets/Gunzoo-KMP-mapping.txt"
+          )
+          for file in "${expected[@]}"; do
+            test -f "$file" || { echo "Missing release asset: $file" >&2; exit 1; }
+            test -s "$file" || { echo "Empty release asset: $file" >&2; exit 1; }
+          done
+          actual=(release-assets/*)
+          test "${#actual[@]}" -eq "${#expected[@]}" || {
+            echo "Expected ${#expected[@]} release assets, found ${#actual[@]}" >&2
+            printf '  %s\n' "${actual[@]}" >&2
+            exit 1
+          }
+          (
+            cd release-assets
+            sha256sum -- * > SHA256SUMS
+          )
+
+      - name: Create or update draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP_VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          bash .github/scripts/parse_changelog.sh "$APP_VERSION" docs/changelog.md > "$RUNNER_TEMP/release-notes.md"
+          files=(release-assets/*)
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            is_draft="$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft')"
+            if [[ "$is_draft" != "true" ]]; then
+              mapfile -t published_assets < <(
+                gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'
+              )
+              for file in "${files[@]}"; do
+                name="${file##*/}"
+                found=false
+                for asset in "${published_assets[@]}"; do
+                  if [[ "$asset" == "$name" ]]; then found=true; break; fi
+                done
+                [[ "$found" == "true" ]] || {
+                  echo "Published release is missing $name; refusing to mutate a live release" >&2
+                  exit 1
+                }
+              done
+              echo "Stable release is already published with every expected asset."
+              exit 0
+            fi
+            gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+              --title "$APP_VERSION" --notes-file "$RUNNER_TEMP/release-notes.md"
+          else
+            gh release create "$GITHUB_REF_NAME" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "$APP_VERSION" \
+              --notes-file "$RUNNER_TEMP/release-notes.md" \
+              --verify-tag \
+              --draft
+          fi
+          gh release upload "$GITHUB_REF_NAME" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+
+          mapfile -t published_assets < <(
+            gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'
+          )
+          for file in "${files[@]}"; do
+            name="${file##*/}"
+            found=false
+            for asset in "${published_assets[@]}"; do
+              if [[ "$asset" == "$name" ]]; then
+                found=true
+                break
+              fi
+            done
+            [[ "$found" == "true" ]] || { echo "Published release is missing $name" >&2; exit 1; }
+          done
+
+          gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false
+
+  cleanup-artifacts:
+    name: Clean up workflow artifacts
+    needs: [prepare, publish]
+    if: always() && needs.prepare.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Delete this run's intermediate artifacts
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mapfile -t ids < <(
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+              --jq '.artifacts[].id'
+          )
+          for id in "${ids[@]}"; do
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" || true
+          done
+          echo "Removed ${#ids[@]} intermediate artifacts; the release keeps the published assets."
