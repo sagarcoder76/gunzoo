@@ -235,20 +235,57 @@ jobs:
         run: |
           set -uo pipefail
           LOG="${RUNNER_TEMP}/gradle-build.log"
-          if [[ ! -f "$LOG" ]]; then
-            echo "no gradle build log at $LOG"; exit 0
-          fi
-          # GitHub workflow-command escaping: strip CR, percent-encode '%' in the message.
-          esc_msg() { printf '%s' "$1" | tr -d '\r' | sed 's/%/%25/g'; }
-          emit() { echo "::error title=Gradle-failure::$(esc_msg "$1")"; }
-          # Buffer candidates in priority order, then de-duplicate identical lines.
-          {
-            grep -E 'Execution failed for task' "$LOG" | head -4 | while IFS= read -r l; do emit "$l"; done
-            grep -E '^> Task .* FAILED$' "$LOG" | head -4 | while IFS= read -r l; do emit "$l"; done
-            grep -E '\.kt:[0-9]+:[0-9]+|\(standard:|lint errors' "$LOG" | head -8 | while IFS= read -r l; do emit "$l"; done
-            grep -E '^e: ' "$LOG" | head -8 | while IFS= read -r l; do emit "$l"; done
-            grep -E 'AssertionError|expected .* but was|FAILED$' "$LOG" | head -6 | while IFS= read -r l; do emit "$l"; done
-          } | awk '!seen[$0]++' | head -20
+          DIAG="${RUNNER_TEMP}/gradle-diag.py"
+          # Emit the most diagnostic lines as inline ::error:: annotations (readable on the
+          # check run without the raw log blob). Priority: failing JUnit tests (exact
+          # classname/method/assertion), then the failed Gradle task, then Robolectric/env
+          # and Kotlin compiler errors. Capped and de-duplicated to respect annotation limits.
+          cat > "$DIAG" <<'PYEOF'
+          import sys, os, glob, re
+          import xml.etree.ElementTree as ET
+          log, root = sys.argv[1], sys.argv[2]
+          def esc(s):
+              return (s or "").replace("%", "%25").replace("\r", "").replace("\n", " ").strip()[:280]
+          out = []
+          for x in glob.glob(os.path.join(root, "**", "build", "test-results", "**", "*.xml"), recursive=True):
+              try:
+                  r = ET.parse(x).getroot()
+              except Exception:
+                  continue
+              for tc in r.iter("testcase"):
+                  for tag in ("failure", "error"):
+                      fe = tc.find(tag)
+                      if fe is None:
+                          continue
+                      msg = (fe.get("message") or fe.text or "").strip().splitlines()
+                      first = msg[0] if msg else tag
+                      stack = next((l.strip() for l in msg[1:] if l.strip().startswith("at ")), "")
+                      cls, name = tc.get("classname", "?"), tc.get("name", "?")
+                      out.append((0, "TEST[%s] %s > %s: %s%s" % (tag, cls, name, first, ("  ||  " + stack) if stack else "")))
+          if os.path.exists(log):
+              lines = open(log, encoding="utf-8", errors="ignore").read().splitlines()
+              for ln in lines:
+                  if "Execution failed for task" in ln:
+                      out.append((1, "WWG " + ln.strip()))
+              for ln in lines:
+                  if re.match(r"^> Task .* FAILED$", ln):
+                      out.append((1, "TASK " + ln.strip()))
+              for ln in lines:
+                  if re.search(r"Robolectric|android-all|Failed to (load|initialize)|No tests found|SDK \d+", ln):
+                      out.append((2, "ENV " + ln.strip()))
+              for ln in lines:
+                  if ln.startswith("e: "):
+                      out.append((3, "KT " + ln.strip()))
+          seen, final = set(), []
+          for pri, line in sorted(out, key=lambda t: t[0]):
+              k = line[:200]
+              if k not in seen:
+                  seen.add(k)
+                  final.append(line)
+          for line in final[:10]:
+              print("::error title=Gradle-failure::%s" % esc(line))
+          PYEOF
+          python3 "$DIAG" "$LOG" "${GITHUB_WORKSPACE:-.}"
           # Purely informational: never influence the job outcome.
           exit 0
 
