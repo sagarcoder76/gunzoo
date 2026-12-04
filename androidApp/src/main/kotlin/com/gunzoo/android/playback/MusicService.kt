@@ -72,7 +72,6 @@ import com.gunzoo.android.widget.WidgetControls
 import com.gunzoo.android.widget.sampleWidgetProgress
 import com.gunzoo.android.widget.shouldSampleWidgetProgress
 import com.gunzoo.android.widget.widgetScreenInteractive
-import com.metrolist.innertubex.extraction.TokenProvider
 import com.gunzoo.shared.BuildConfig
 import com.gunzoo.shared.api.PlaylistPage
 import com.gunzoo.shared.api.musicvideo.MusicVideoResolver
@@ -154,6 +153,7 @@ import com.gunzoo.shared.youtube.playback.StreamResolver
 import com.gunzoo.shared.youtube.playback.matchingLiveState
 import com.gunzoo.shared.youtube.playback.playbackErrorResource
 import com.gunzoo.shared.youtube.playback.toPlaybackLogDetails
+import com.metrolist.innertubex.extraction.TokenProvider
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

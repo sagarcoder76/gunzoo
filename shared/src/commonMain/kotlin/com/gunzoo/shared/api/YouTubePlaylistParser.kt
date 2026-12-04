@@ -1,6 +1,5 @@
 package com.gunzoo.shared.api
 
-import com.metrolist.innertubex.models.response.BrowseResponse
 import com.gunzoo.shared.api.YouTubeResponseParser.asArray
 import com.gunzoo.shared.api.YouTubeResponseParser.asObject
 import com.gunzoo.shared.api.YouTubeResponseParser.bestChannelThumbnailUrl
@@ -12,6 +11,7 @@ import com.gunzoo.shared.api.YouTubeResponseParser.textContent
 import com.gunzoo.shared.model.PlaylistItem
 import com.gunzoo.shared.model.YTItem
 import com.gunzoo.shared.model.isEditablePlaylistId
+import com.metrolist.innertubex.models.response.BrowseResponse
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive

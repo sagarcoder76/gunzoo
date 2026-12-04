@@ -66,7 +66,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.metrolist.innertubex.models.AccountInfo
 import com.gunzoo.shared.auth.AuthManager
 import com.gunzoo.shared.auth.hasSupportedYouTubeAuthCookie
 import com.gunzoo.shared.generated.resources.Res
@@ -91,6 +90,7 @@ import com.gunzoo.shared.ui.tv.RequestTvFocus
 import com.gunzoo.shared.ui.tv.tvFocusHighlight
 import com.gunzoo.shared.ui.utils.verticalScrollWithDrag
 import com.gunzoo.shared.utils.BlockScreenshots
+import com.metrolist.innertubex.models.AccountInfo
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull

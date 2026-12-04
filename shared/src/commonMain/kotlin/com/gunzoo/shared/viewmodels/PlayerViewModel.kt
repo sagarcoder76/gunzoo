@@ -8,8 +8,6 @@ import coil3.annotation.ExperimentalCoilApi
 import coil3.decode.BlackholeDecoder
 import coil3.request.CachePolicy
 import coil3.request.ImageRequest
-import com.metrolist.innertubex.extraction.AudioQuality
-import com.metrolist.innertubex.extraction.ContentHints
 import com.gunzoo.shared.api.artwork.AnimatedArtworkService
 import com.gunzoo.shared.api.artwork.CanvasArtworkState
 import com.gunzoo.shared.api.artwork.CanvasContentSource
@@ -77,6 +75,8 @@ import com.gunzoo.shared.youtube.playback.PlaybackEventKind
 import com.gunzoo.shared.youtube.playback.PlaybackEventLog
 import com.gunzoo.shared.youtube.playback.PlaybackNetworkStateStore
 import com.gunzoo.shared.youtube.playback.PlaybackResource
+import com.metrolist.innertubex.extraction.AudioQuality
+import com.metrolist.innertubex.extraction.ContentHints
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

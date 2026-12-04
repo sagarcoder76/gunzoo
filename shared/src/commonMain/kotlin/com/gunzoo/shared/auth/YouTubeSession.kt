@@ -1,6 +1,5 @@
 package com.gunzoo.shared.auth
 
-import com.metrolist.innertubex.InnerTube
 import com.gunzoo.shared.constants.DelegatedSessionDataSyncIdKey
 import com.gunzoo.shared.constants.DelegatedSessionIdKey
 import com.gunzoo.shared.playback.PendingYouTubePlaybackReportStore
@@ -8,6 +7,7 @@ import com.gunzoo.shared.playlist.LibraryDeletionTracker
 import com.gunzoo.shared.settings.Settings
 import com.gunzoo.shared.state.SongLikeState
 import com.gunzoo.shared.youtube.logging.YtLogger
+import com.metrolist.innertubex.InnerTube
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

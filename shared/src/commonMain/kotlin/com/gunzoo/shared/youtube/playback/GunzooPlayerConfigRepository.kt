@@ -1,7 +1,7 @@
 package com.gunzoo.shared.youtube.playback
 
-import com.metrolist.innertubex.cipher.PlayerConfigRepository
 import com.gunzoo.shared.settings.Settings
+import com.metrolist.innertubex.cipher.PlayerConfigRepository
 
 object GunzooPlayerConfigRepository : PlayerConfigRepository {
     // Hints only load from the MetrolistGroup/faraday registry; the library rejects every other source.

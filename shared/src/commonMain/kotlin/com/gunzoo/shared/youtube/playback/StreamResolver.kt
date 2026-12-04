@@ -1,9 +1,9 @@
 package com.gunzoo.shared.youtube.playback
 
-import com.metrolist.innertubex.extraction.AudioQuality
-import com.metrolist.innertubex.extraction.ContentHints
 import com.gunzoo.shared.model.SongItem
 import com.gunzoo.shared.playback.PlaybackFailureCategory
+import com.metrolist.innertubex.extraction.AudioQuality
+import com.metrolist.innertubex.extraction.ContentHints
 
 interface StreamResolver {
     suspend fun resolve(

@@ -10,8 +10,8 @@ import com.gunzoo.shared.generated.resources.discord_browsing
 import com.gunzoo.shared.generated.resources.discord_paused_details
 import com.gunzoo.shared.network.hasHttpTransportFailureInCauseChain
 import com.gunzoo.shared.settings.Settings
-import com.gunzoo.shared.utils.Logger
 import com.gunzoo.shared.utils.GunzooClock
+import com.gunzoo.shared.utils.Logger
 import com.gunzoo.shared.youtube.playback.PlaybackEventKind
 import com.gunzoo.shared.youtube.playback.PlaybackEventLog
 import com.gunzoo.shared.youtube.playback.PlaybackNetworkStateStore

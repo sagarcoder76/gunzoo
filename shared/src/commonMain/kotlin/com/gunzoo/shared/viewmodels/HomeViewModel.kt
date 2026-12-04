@@ -1,7 +1,6 @@
 package com.gunzoo.shared.viewmodels
 
 import androidx.compose.runtime.snapshotFlow
-import com.metrolist.innertubex.InnerTube
 import com.gunzoo.shared.auth.AuthManager
 import com.gunzoo.shared.db.MusicDatabase
 import com.gunzoo.shared.db.entities.Song
@@ -51,6 +50,7 @@ import com.gunzoo.shared.utils.Logger
 import com.gunzoo.shared.utils.getCurrentTimeMillis
 import com.gunzoo.shared.utils.withArtworkCacheRevision
 import com.gunzoo.shared.youtube.playback.PlaybackNetworkStateStore
+import com.metrolist.innertubex.InnerTube
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope

@@ -1,8 +1,8 @@
 package com.gunzoo.shared.playback
 
+import com.gunzoo.shared.settings.Settings
 import com.metrolist.innertubex.extraction.StreamDiagnostics
 import com.metrolist.innertubex.extraction.strategy.PlaybackClientCatalog
-import com.gunzoo.shared.settings.Settings
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json

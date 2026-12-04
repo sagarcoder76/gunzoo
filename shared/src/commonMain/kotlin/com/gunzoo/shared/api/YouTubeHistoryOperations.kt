@@ -1,12 +1,12 @@
 package com.gunzoo.shared.api
 
-import com.metrolist.innertubex.InnerTube
-import com.metrolist.innertubex.models.YouTubeClient
-import com.metrolist.innertubex.models.response.BrowseResponse
 import com.gunzoo.shared.api.YouTubeHistoryParser.parseHistoryResponse
 import com.gunzoo.shared.auth.YouTubeSyncState
 import com.gunzoo.shared.settings.Settings
 import com.gunzoo.shared.youtube.logging.YtLogger
+import com.metrolist.innertubex.InnerTube
+import com.metrolist.innertubex.models.YouTubeClient
+import com.metrolist.innertubex.models.response.BrowseResponse
 import io.ktor.http.isSuccess
 import kotlinx.coroutines.CancellationException
 

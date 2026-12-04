@@ -1,6 +1,5 @@
 package com.gunzoo.shared.api
 
-import com.metrolist.innertubex.InnerTube
 import com.gunzoo.shared.auth.YouTubeSyncState
 import com.gunzoo.shared.model.AlbumItem
 import com.gunzoo.shared.model.ArtistItem
@@ -18,6 +17,7 @@ import com.gunzoo.shared.settings.Settings
 import com.gunzoo.shared.viewmodels.HomeViewModel.HomeUiState
 import com.gunzoo.shared.viewmodels.uncategorizedHomeSections
 import com.gunzoo.shared.viewmodels.withoutBlockedContent
+import com.metrolist.innertubex.InnerTube
 import com.russhwolf.settings.MapSettings
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine

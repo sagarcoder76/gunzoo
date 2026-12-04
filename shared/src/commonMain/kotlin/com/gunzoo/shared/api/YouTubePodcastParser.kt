@@ -1,6 +1,5 @@
 package com.gunzoo.shared.api
 
-import com.metrolist.innertubex.models.response.BrowseResponse
 import com.gunzoo.shared.api.YouTubeResponseParser.browseId
 import com.gunzoo.shared.api.YouTubeResponseParser.pageTitle
 import com.gunzoo.shared.api.YouTubeResponseParser.parseBrowseResponse
@@ -10,6 +9,7 @@ import com.gunzoo.shared.model.EpisodeItem
 import com.gunzoo.shared.model.PodcastItem
 import com.gunzoo.shared.model.PodcastPage
 import com.gunzoo.shared.model.SongItem
+import com.metrolist.innertubex.models.response.BrowseResponse
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.withContext

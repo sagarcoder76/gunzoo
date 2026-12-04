@@ -1,6 +1,5 @@
 package com.gunzoo.shared.api
 
-import com.metrolist.innertubex.models.response.BrowseResponse
 import com.gunzoo.shared.model.AlbumItem
 import com.gunzoo.shared.model.AlbumTiny
 import com.gunzoo.shared.model.ArtistTiny
@@ -8,6 +7,7 @@ import com.gunzoo.shared.model.HomeSection
 import com.gunzoo.shared.model.SongItem
 import com.gunzoo.shared.model.YTItem
 import com.gunzoo.shared.utils.parseAudienceCount
+import com.metrolist.innertubex.models.response.BrowseResponse
 import io.ktor.client.request.get
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement

@@ -1,14 +1,14 @@
 package com.gunzoo.shared.api
 
+import com.gunzoo.shared.api.YouTubeRepository.PlaybackTrackingSession
+import com.gunzoo.shared.auth.supportedYouTubeAuthCredential
+import com.gunzoo.shared.settings.Settings
+import com.gunzoo.shared.youtube.logging.YtLogger
 import com.metrolist.innertubex.InnerTube
 import com.metrolist.innertubex.extraction.PlaybackTrackingData
 import com.metrolist.innertubex.extraction.generateClientPlaybackNonce
 import com.metrolist.innertubex.models.YouTubeClient
 import com.metrolist.innertubex.models.response.PlayerResponse
-import com.gunzoo.shared.api.YouTubeRepository.PlaybackTrackingSession
-import com.gunzoo.shared.auth.supportedYouTubeAuthCredential
-import com.gunzoo.shared.settings.Settings
-import com.gunzoo.shared.youtube.logging.YtLogger
 import io.ktor.http.URLProtocol
 import io.ktor.http.Url
 import io.ktor.http.isSuccess

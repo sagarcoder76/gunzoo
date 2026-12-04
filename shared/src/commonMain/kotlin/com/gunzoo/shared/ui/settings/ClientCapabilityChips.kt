@@ -17,9 +17,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
-import com.metrolist.innertubex.extraction.strategy.AuthenticationPolicy
-import com.metrolist.innertubex.extraction.strategy.CapabilitySupport
-import com.metrolist.innertubex.extraction.strategy.PlaybackClientManifest
 import com.gunzoo.shared.generated.resources.Res
 import com.gunzoo.shared.generated.resources.devtools_access_anonymous
 import com.gunzoo.shared.generated.resources.devtools_access_any
@@ -32,6 +29,9 @@ import com.gunzoo.shared.generated.resources.devtools_capability_passed
 import com.gunzoo.shared.generated.resources.devtools_capability_unavailable
 import com.gunzoo.shared.generated.resources.devtools_capability_untested
 import com.gunzoo.shared.ui.icons.GunzooIcons
+import com.metrolist.innertubex.extraction.strategy.AuthenticationPolicy
+import com.metrolist.innertubex.extraction.strategy.CapabilitySupport
+import com.metrolist.innertubex.extraction.strategy.PlaybackClientManifest
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalLayoutApi::class)

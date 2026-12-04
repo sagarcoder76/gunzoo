@@ -1,5 +1,7 @@
 package com.gunzoo.shared.youtube.playback
 
+import com.gunzoo.shared.network.HttpFailureLog
+import com.gunzoo.shared.network.sharedHttpTransportHandlesFailures
 import com.metrolist.innertubex.bodyAsTextLimited
 import com.metrolist.innertubex.extraction.potoken.PoTokenException
 import com.metrolist.innertubex.extraction.potoken.parseAttestationChallengeData
@@ -9,8 +11,6 @@ import com.metrolist.innertubex.extraction.potoken.parseWebPageAttestationContex
 import com.metrolist.innertubex.extraction.potoken.requireTrustedAttestationInterpreterUrl
 import com.metrolist.innertubex.extraction.potoken.stringToU8
 import com.metrolist.innertubex.extraction.potoken.u8ToBase64
-import com.gunzoo.shared.network.HttpFailureLog
-import com.gunzoo.shared.network.sharedHttpTransportHandlesFailures
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.header

@@ -65,7 +65,6 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.net.toUri
 import com.gunzoo.android.ui.isTrustedLoginUrl
 import com.gunzoo.android.utils.startActivitySafely
-import com.metrolist.innertubex.models.response.AccountsListResponse
 import com.gunzoo.shared.auth.AccountDiscoveryAction
 import com.gunzoo.shared.auth.AuthManager
 import com.gunzoo.shared.auth.accountDiscoveryAction
@@ -101,6 +100,7 @@ import com.gunzoo.shared.ui.tv.tvFocusHighlight
 import com.gunzoo.shared.utils.BlockScreenshots
 import com.gunzoo.shared.utils.Logger
 import com.gunzoo.shared.youtube.logging.YtLogger
+import com.metrolist.innertubex.models.response.AccountsListResponse
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Deferred

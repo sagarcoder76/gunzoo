@@ -1,6 +1,5 @@
 package com.gunzoo.shared.recognition
 
-import com.metrolist.innertubex.utils.YouTubeUrlParser
 import com.gunzoo.shared.generated.resources.Res
 import com.gunzoo.shared.generated.resources.recognition_failed
 import com.gunzoo.shared.generated.resources.recognition_notification_no_match
@@ -9,6 +8,7 @@ import com.gunzoo.shared.generated.resources.recognition_too_many_requests
 import com.gunzoo.shared.network.createHttpClient
 import com.gunzoo.shared.state.GlobalYouTube
 import com.gunzoo.shared.utils.parseYouTubeUrl
+import com.metrolist.innertubex.utils.YouTubeUrlParser
 import io.ktor.client.plugins.timeout
 import io.ktor.client.request.header
 import io.ktor.client.request.post

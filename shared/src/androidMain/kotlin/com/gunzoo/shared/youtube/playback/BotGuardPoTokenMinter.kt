@@ -10,6 +10,8 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.annotation.MainThread
+import com.gunzoo.shared.network.sharedOkHttpClient
+import com.gunzoo.shared.youtube.logging.YtLogger
 import com.metrolist.innertubex.extraction.potoken.PoTokenException
 import com.metrolist.innertubex.extraction.potoken.WebPageAttestationContext
 import com.metrolist.innertubex.extraction.potoken.parseAttestationChallengeData
@@ -19,8 +21,6 @@ import com.metrolist.innertubex.extraction.potoken.parseWebPageAttestationContex
 import com.metrolist.innertubex.extraction.potoken.requireTrustedAttestationInterpreterUrl
 import com.metrolist.innertubex.extraction.potoken.stringToU8
 import com.metrolist.innertubex.extraction.potoken.u8ToBase64
-import com.gunzoo.shared.network.sharedOkHttpClient
-import com.gunzoo.shared.youtube.logging.YtLogger
 import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineExceptionHandler

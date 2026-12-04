@@ -108,7 +108,6 @@ import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.LifecycleStartEffect
 import coil3.SingletonImageLoader
 import coil3.compose.LocalPlatformContext
-import com.metrolist.innertubex.utils.YouTubeUrlParser
 import com.gunzoo.shared.api.artwork.AnimatedArtworkService
 import com.gunzoo.shared.auth.YouTubeSessionState
 import com.gunzoo.shared.constants.MiniPlayerHeight
@@ -276,8 +275,8 @@ import com.gunzoo.shared.ui.settings.applyIosAppLanguage
 import com.gunzoo.shared.ui.settings.rememberIosAppIconActions
 import com.gunzoo.shared.ui.settings.rememberIosFontActions
 import com.gunzoo.shared.ui.settings.rememberIosLogExportAction
-import com.gunzoo.shared.ui.theme.MdSpacing
 import com.gunzoo.shared.ui.theme.GunzooTheme
+import com.gunzoo.shared.ui.theme.MdSpacing
 import com.gunzoo.shared.ui.theme.rememberArtworkSeedColor
 import com.gunzoo.shared.ui.theme.resolveThemeSeedColor
 import com.gunzoo.shared.ui.utils.rememberFileSizeFormatter
@@ -295,6 +294,7 @@ import com.gunzoo.shared.viewmodels.PlayerViewModel
 import com.gunzoo.shared.viewmodels.SearchViewModel
 import com.gunzoo.shared.youtube.playback.PlaybackEventLog
 import com.gunzoo.shared.youtube.playback.PlaybackNetworkStateStore
+import com.metrolist.innertubex.utils.YouTubeUrlParser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.delay

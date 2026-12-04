@@ -1,6 +1,5 @@
 package com.gunzoo.shared.viewmodels
 
-import com.metrolist.innertubex.utils.YouTubeUrlParser
 import com.gunzoo.shared.api.YouTubeRepository
 import com.gunzoo.shared.auth.isDelegationInstallationOf
 import com.gunzoo.shared.auth.isVisitorPublicationOf
@@ -14,6 +13,7 @@ import com.gunzoo.shared.model.filterAvailableSearchFilters
 import com.gunzoo.shared.settings.BlockedContent
 import com.gunzoo.shared.settings.Settings
 import com.gunzoo.shared.state.GlobalYouTubeRepository
+import com.metrolist.innertubex.utils.YouTubeUrlParser
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job

@@ -159,8 +159,8 @@ import com.gunzoo.shared.ui.components.sliders.collectPlaybackDisplayState
 import com.gunzoo.shared.ui.components.sliders.progressAtPixel
 import com.gunzoo.shared.ui.design.expressive.components.ExpressiveMiniPlayer
 import com.gunzoo.shared.ui.design.expressive.components.ExpressiveMiniPlayerHeight
-import com.gunzoo.shared.ui.haptics.HapticEvent
 import com.gunzoo.shared.ui.haptics.GunzooHaptics
+import com.gunzoo.shared.ui.haptics.HapticEvent
 import com.gunzoo.shared.ui.haptics.rememberGunzooHaptics
 import com.gunzoo.shared.ui.icons.GunzooIcons
 import com.gunzoo.shared.ui.player.shouldShowMusicVideoSurface

@@ -1,7 +1,7 @@
 package com.gunzoo.android.playback
 
-import com.metrolist.innertubex.extraction.AudioQuality
 import com.gunzoo.shared.settings.Settings
+import com.metrolist.innertubex.extraction.AudioQuality
 
 internal fun playbackAudioQuality(): AudioQuality =
     try {

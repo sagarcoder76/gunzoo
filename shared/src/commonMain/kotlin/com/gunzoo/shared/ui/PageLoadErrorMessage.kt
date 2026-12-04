@@ -1,13 +1,13 @@
 package com.gunzoo.shared.ui
 
 import androidx.compose.runtime.Composable
-import com.metrolist.innertubex.InnerTubeHttpException
 import com.gunzoo.shared.generated.resources.Res
 import com.gunzoo.shared.generated.resources.error_unknown
 import com.gunzoo.shared.generated.resources.page_load_failed_with_error
 import com.gunzoo.shared.generated.resources.youtube_request_failed
 import com.gunzoo.shared.generated.resources.youtube_request_failed_http
 import com.gunzoo.shared.model.YouTubeRequestError
+import com.metrolist.innertubex.InnerTubeHttpException
 import io.ktor.client.plugins.HttpRequestTimeoutException
 import kotlinx.io.IOException
 import org.jetbrains.compose.resources.StringResource

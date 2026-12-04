@@ -1,11 +1,11 @@
 package com.gunzoo.shared.youtube.logging
 
-import com.metrolist.innertubex.InnerTubeLogEvent
-import com.metrolist.innertubex.InnerTubeLogLevel
-import com.metrolist.innertubex.InnerTubeLogger
 import com.gunzoo.shared.youtube.playback.PlaybackEventKind
 import com.gunzoo.shared.youtube.playback.PlaybackEventLevel
 import com.gunzoo.shared.youtube.playback.PlaybackEventLog
+import com.metrolist.innertubex.InnerTubeLogEvent
+import com.metrolist.innertubex.InnerTubeLogLevel
+import com.metrolist.innertubex.InnerTubeLogger
 
 object GunzooInnerTubeLogger : InnerTubeLogger {
     override fun log(event: InnerTubeLogEvent) {

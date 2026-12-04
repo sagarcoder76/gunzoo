@@ -1,16 +1,5 @@
 package com.gunzoo.shared.youtube.di
 
-import com.metrolist.innertubex.InnerTube
-import com.metrolist.innertubex.cipher.RemotePlayerConfigStore
-import com.metrolist.innertubex.cipher.YouTubeCipherService
-import com.metrolist.innertubex.extraction.InnerTubeExtractor
-import com.metrolist.innertubex.extraction.StreamExtractor
-import com.metrolist.innertubex.extraction.TokenProvider
-import com.metrolist.innertubex.extraction.YtConfigParser
-import com.metrolist.innertubex.extraction.YtConfigParserImpl
-import com.metrolist.innertubex.extraction.strategy.ClientFallbackStrategy
-import com.metrolist.innertubex.extraction.strategy.ClientHealthMonitor
-import com.metrolist.innertubex.extraction.strategy.ContentAwareFallbackStrategy
 import com.gunzoo.shared.BuildConfig
 import com.gunzoo.shared.api.lyrics.AiModelCatalog
 import com.gunzoo.shared.api.lyrics.LyprioLyricsProvider
@@ -24,11 +13,22 @@ import com.gunzoo.shared.state.GlobalYouTube
 import com.gunzoo.shared.youtube.logging.GunzooInnerTubeLogger
 import com.gunzoo.shared.youtube.lyrics.InnerTubeLyricsApi
 import com.gunzoo.shared.youtube.playback.DefaultStreamResolver
-import com.gunzoo.shared.youtube.playback.LocalAudioSource
 import com.gunzoo.shared.youtube.playback.GunzooPlayerConfigRepository
+import com.gunzoo.shared.youtube.playback.LocalAudioSource
 import com.gunzoo.shared.youtube.playback.PlatformTokenProvider
 import com.gunzoo.shared.youtube.playback.StreamResolver
 import com.gunzoo.shared.youtube.strategy.ClientHealthTracker
+import com.metrolist.innertubex.InnerTube
+import com.metrolist.innertubex.cipher.RemotePlayerConfigStore
+import com.metrolist.innertubex.cipher.YouTubeCipherService
+import com.metrolist.innertubex.extraction.InnerTubeExtractor
+import com.metrolist.innertubex.extraction.StreamExtractor
+import com.metrolist.innertubex.extraction.TokenProvider
+import com.metrolist.innertubex.extraction.YtConfigParser
+import com.metrolist.innertubex.extraction.YtConfigParserImpl
+import com.metrolist.innertubex.extraction.strategy.ClientFallbackStrategy
+import com.metrolist.innertubex.extraction.strategy.ClientHealthMonitor
+import com.metrolist.innertubex.extraction.strategy.ContentAwareFallbackStrategy
 import kotlinx.serialization.json.Json
 import org.koin.dsl.module
 

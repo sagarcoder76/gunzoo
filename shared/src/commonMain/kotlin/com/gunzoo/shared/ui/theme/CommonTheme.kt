@@ -25,17 +25,17 @@ import coil3.SingletonImageLoader
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
-import com.materialkolor.PaletteStyle
-import com.materialkolor.dynamiccolor.ColorSpec
-import com.materialkolor.hct.Hct
-import com.materialkolor.material3.dynamicColorScheme
-import com.materialkolor.score.Score
 import com.gunzoo.shared.settings.Settings
 import com.gunzoo.shared.settings.ThemePaletteStyle
 import com.gunzoo.shared.ui.haptics.GunzooHapticsProvider
 import com.gunzoo.shared.ui.settings.IosAppearanceProvider
 import com.gunzoo.shared.utils.Logger
 import com.gunzoo.shared.utils.artworkColors
+import com.materialkolor.PaletteStyle
+import com.materialkolor.dynamiccolor.ColorSpec
+import com.materialkolor.hct.Hct
+import com.materialkolor.material3.dynamicColorScheme
+import com.materialkolor.score.Score
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

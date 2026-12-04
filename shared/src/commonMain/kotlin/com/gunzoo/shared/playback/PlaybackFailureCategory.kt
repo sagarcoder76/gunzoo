@@ -1,9 +1,9 @@
 package com.gunzoo.shared.playback
 
+import com.gunzoo.shared.youtube.playback.playbackFailureCategory
 import com.metrolist.innertubex.extraction.StreamResolveException
 import com.metrolist.innertubex.sabr.SabrFailureKind
 import com.metrolist.innertubex.sabr.SabrProtocolException
-import com.gunzoo.shared.youtube.playback.playbackFailureCategory
 
 enum class PlaybackFailureCategory {
     CDN_FORBIDDEN,

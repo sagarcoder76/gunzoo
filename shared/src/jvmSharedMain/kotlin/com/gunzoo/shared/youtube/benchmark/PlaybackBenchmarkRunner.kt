@@ -1,10 +1,5 @@
 package com.gunzoo.shared.youtube.benchmark
 
-import com.metrolist.innertubex.extraction.ContentHints
-import com.metrolist.innertubex.extraction.StreamResolveException
-import com.metrolist.innertubex.extraction.generateClientPlaybackNonce
-import com.metrolist.innertubex.extraction.strategy.PlaybackClientCatalog
-import com.metrolist.innertubex.extraction.strategy.PlaybackClientOption
 import com.gunzoo.shared.api.YouTubeRepository
 import com.gunzoo.shared.playback.PlaybackFailureClassifier
 import com.gunzoo.shared.playback.PlaybackReporterPingResult
@@ -13,6 +8,11 @@ import com.gunzoo.shared.playback.YouTubePlaybackReporter
 import com.gunzoo.shared.youtube.logging.YtLogger
 import com.gunzoo.shared.youtube.playback.PlaybackResource
 import com.gunzoo.shared.youtube.playback.StreamResolver
+import com.metrolist.innertubex.extraction.ContentHints
+import com.metrolist.innertubex.extraction.StreamResolveException
+import com.metrolist.innertubex.extraction.generateClientPlaybackNonce
+import com.metrolist.innertubex.extraction.strategy.PlaybackClientCatalog
+import com.metrolist.innertubex.extraction.strategy.PlaybackClientOption
 import io.ktor.client.HttpClient
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope

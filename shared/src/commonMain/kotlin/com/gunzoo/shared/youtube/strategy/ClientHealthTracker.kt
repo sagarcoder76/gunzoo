@@ -1,14 +1,14 @@
 package com.gunzoo.shared.youtube.strategy
 
+import com.gunzoo.shared.settings.Settings
+import com.gunzoo.shared.utils.Logger
+import com.gunzoo.shared.youtube.playback.PlaybackNetworkState
+import com.gunzoo.shared.youtube.playback.PlaybackNetworkStateStore
 import com.metrolist.innertubex.extraction.ContentHints
 import com.metrolist.innertubex.extraction.strategy.ClientFailureKind
 import com.metrolist.innertubex.extraction.strategy.ClientHealthMonitor
 import com.metrolist.innertubex.extraction.strategy.ClientHealthScope
 import com.metrolist.innertubex.utils.sha1
-import com.gunzoo.shared.settings.Settings
-import com.gunzoo.shared.utils.Logger
-import com.gunzoo.shared.youtube.playback.PlaybackNetworkState
-import com.gunzoo.shared.youtube.playback.PlaybackNetworkStateStore
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 import kotlinx.coroutines.CancellationException

@@ -245,7 +245,6 @@ import com.gunzoo.android.utils.startActivitySafely
 import com.gunzoo.android.viewmodels.LibraryViewModel
 import com.gunzoo.android.viewmodels.PlaybackViewModel
 import com.gunzoo.android.widget.PlaylistWidgetReceiver
-import com.metrolist.innertubex.utils.YouTubeUrlParser
 import com.gunzoo.shared.auth.AuthManager
 import com.gunzoo.shared.auth.YouTubeSessionState
 import com.gunzoo.shared.constants.MiniPlayerHeight
@@ -379,6 +378,7 @@ import com.gunzoo.shared.utils.parseYouTubeStartPositionMs
 import com.gunzoo.shared.utils.parseYouTubeUrl
 import com.gunzoo.shared.viewmodels.PlayerViewModel
 import com.gunzoo.shared.youtube.playback.PlaybackNetworkStateStore
+import com.metrolist.innertubex.utils.YouTubeUrlParser
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers

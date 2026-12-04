@@ -18,7 +18,6 @@ import com.gunzoo.android.ui.player.canvasCacheIdentity
 import com.gunzoo.android.ui.player.prepareCanvasClips
 import com.gunzoo.android.ui.theme.PlayerColorExtractor
 import com.gunzoo.android.utils.artworkUiVisible
-import com.metrolist.innertubex.extraction.ContentHints
 import com.gunzoo.shared.api.artwork.CanvasContentSource
 import com.gunzoo.shared.api.artwork.DirectCanvasProvider
 import com.gunzoo.shared.api.artwork.animatedCoverCacheQuality
@@ -37,6 +36,7 @@ import com.gunzoo.shared.viewmodels.PlayerPlatformServices
 import com.gunzoo.shared.viewmodels.PlayerViewModel.MusicVideoCanvas
 import com.gunzoo.shared.youtube.extraction.models.automaticVideoMaxHeight
 import com.gunzoo.shared.youtube.playback.PlaybackResource
+import com.metrolist.innertubex.extraction.ContentHints
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers

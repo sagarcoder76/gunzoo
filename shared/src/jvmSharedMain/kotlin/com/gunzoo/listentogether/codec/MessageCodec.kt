@@ -6,7 +6,6 @@
 
 package com.gunzoo.listentogether.codec
 
-import com.metrolist.music.listentogether.proto.Listentogether
 import com.gunzoo.shared.listentogether.network.ApproveJoinPayload
 import com.gunzoo.shared.listentogether.network.ApproveSuggestionPayload
 import com.gunzoo.shared.listentogether.network.BufferCompletePayload
@@ -53,6 +52,7 @@ import com.gunzoo.shared.listentogether.network.knownMessageTypes
 import com.gunzoo.shared.listentogether.network.payloadMatchesMessageType
 import com.gunzoo.shared.listentogether.network.payloadlessMessageTypes
 import com.gunzoo.shared.listentogether.network.validateRoomResponse
+import com.metrolist.music.listentogether.proto.Listentogether
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.util.zip.GZIPInputStream

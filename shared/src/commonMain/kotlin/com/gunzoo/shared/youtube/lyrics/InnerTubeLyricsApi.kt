@@ -1,12 +1,12 @@
 package com.gunzoo.shared.youtube.lyrics
 
+import com.gunzoo.shared.api.lyrics.YouTubeLyricsApi
+import com.gunzoo.shared.api.lyrics.YouTubeTranscriptCue
 import com.metrolist.innertubex.InnerTube
 import com.metrolist.innertubex.bodyAsJsonObjectLimited
 import com.metrolist.innertubex.fetchCaptionText
 import com.metrolist.innertubex.models.YouTubeClient
 import com.metrolist.innertubex.transcriptCues
-import com.gunzoo.shared.api.lyrics.YouTubeLyricsApi
-import com.gunzoo.shared.api.lyrics.YouTubeTranscriptCue
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 

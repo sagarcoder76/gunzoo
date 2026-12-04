@@ -45,11 +45,6 @@ import com.gunzoo.android.widget.EXTRA_WIDGET_COMMAND_TOKEN
 import com.gunzoo.android.widget.GunzooWidgetManager
 import com.gunzoo.android.widget.MusicWidgetReceiver
 import com.gunzoo.android.widget.WIDGET_COMMAND_TOKEN
-import com.metrolist.innertubex.extraction.AudioQuality
-import com.metrolist.innertubex.extraction.ContentHints
-import com.metrolist.innertubex.extraction.TokenProvider
-import com.metrolist.innertubex.sabr.SabrVideoVariant
-import com.metrolist.innertubex.sabr.findSabrProtocolException
 import com.gunzoo.shared.BuildConfig
 import com.gunzoo.shared.api.PlaylistPage
 import com.gunzoo.shared.api.lastfm.LastFM
@@ -103,6 +98,11 @@ import com.gunzoo.shared.youtube.playback.PlaybackNetworkStateStore
 import com.gunzoo.shared.youtube.playback.PlaybackResource
 import com.gunzoo.shared.youtube.playback.StreamResolver
 import com.gunzoo.shared.youtube.playback.toPlaybackLogDetails
+import com.metrolist.innertubex.extraction.AudioQuality
+import com.metrolist.innertubex.extraction.ContentHints
+import com.metrolist.innertubex.extraction.TokenProvider
+import com.metrolist.innertubex.sabr.SabrVideoVariant
+import com.metrolist.innertubex.sabr.findSabrProtocolException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

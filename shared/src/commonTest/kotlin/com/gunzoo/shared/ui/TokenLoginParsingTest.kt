@@ -1,8 +1,8 @@
 package com.gunzoo.shared.ui
 
-import com.metrolist.innertubex.models.AccountInfo
 import com.gunzoo.shared.auth.delegatedSessionIdFromDataSyncId
 import com.gunzoo.shared.auth.supportedYouTubeAuthCredential
+import com.metrolist.innertubex.models.AccountInfo
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

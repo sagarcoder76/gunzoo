@@ -1,12 +1,5 @@
 package com.gunzoo.shared.youtube.playback
 
-import com.metrolist.innertubex.InnerTube
-import com.metrolist.innertubex.extraction.ContentHints
-import com.metrolist.innertubex.extraction.StreamDiagnostics
-import com.metrolist.innertubex.extraction.StreamResolveException
-import com.metrolist.innertubex.extraction.TokenProviderCapabilities
-import com.metrolist.innertubex.sabr.SabrBootstrap
-import com.metrolist.innertubex.sabr.SabrProtocolException
 import com.gunzoo.shared.BuildConfig
 import com.gunzoo.shared.model.SongItem
 import com.gunzoo.shared.playback.PlaybackFailure
@@ -14,6 +7,13 @@ import com.gunzoo.shared.playback.findPlaybackHttpStatusCode
 import com.gunzoo.shared.settings.Settings
 import com.gunzoo.shared.state.GlobalYouTube
 import com.gunzoo.shared.youtube.strategy.ClientHealthTracker
+import com.metrolist.innertubex.InnerTube
+import com.metrolist.innertubex.extraction.ContentHints
+import com.metrolist.innertubex.extraction.StreamDiagnostics
+import com.metrolist.innertubex.extraction.StreamResolveException
+import com.metrolist.innertubex.extraction.TokenProviderCapabilities
+import com.metrolist.innertubex.sabr.SabrBootstrap
+import com.metrolist.innertubex.sabr.SabrProtocolException
 
 internal fun presenceLabel(value: String?): String =
     if (value.isNullOrBlank()) {

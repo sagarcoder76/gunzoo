@@ -1,9 +1,5 @@
 package com.gunzoo.shared.state
 
-import com.metrolist.innertubex.InnerTube
-import com.metrolist.innertubex.cipher.YouTubeCipherService
-import com.metrolist.innertubex.extraction.TokenProvider
-import com.metrolist.innertubex.models.YouTubeLocale
 import com.gunzoo.shared.BuildConfig
 import com.gunzoo.shared.api.YouTubeRepository
 import com.gunzoo.shared.auth.replaceSessionWithStoredDelegation
@@ -14,6 +10,10 @@ import com.gunzoo.shared.settings.Settings
 import com.gunzoo.shared.utils.Logger
 import com.gunzoo.shared.youtube.logging.GunzooInnerTubeLogger
 import com.gunzoo.shared.youtube.playback.StreamResolver
+import com.metrolist.innertubex.InnerTube
+import com.metrolist.innertubex.cipher.YouTubeCipherService
+import com.metrolist.innertubex.extraction.TokenProvider
+import com.metrolist.innertubex.models.YouTubeLocale
 import kotlinx.atomicfu.atomic
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow

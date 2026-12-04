@@ -1,8 +1,8 @@
 package com.gunzoo.shared.api
 
+import com.gunzoo.shared.ui.sanitizeDataSyncId
 import com.metrolist.innertubex.models.AccountInfo
 import com.metrolist.innertubex.models.response.AccountsListResponse
-import com.gunzoo.shared.ui.sanitizeDataSyncId
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement

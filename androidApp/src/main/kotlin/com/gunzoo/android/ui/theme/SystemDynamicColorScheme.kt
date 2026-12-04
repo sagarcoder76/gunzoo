@@ -15,9 +15,9 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.ui.graphics.Color
+import com.gunzoo.shared.ui.theme.orIfIllegible
 import com.materialkolor.dynamiccolor.ColorSpec
 import com.materialkolor.material3.dynamicColorScheme
-import com.gunzoo.shared.ui.theme.orIfIllegible
 
 /** Samsung system roles can be stale; use wallpaper tonal palettes instead of Android 14+ roles. */
 @RequiresApi(Build.VERSION_CODES.S)

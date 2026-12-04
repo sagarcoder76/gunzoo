@@ -1,9 +1,9 @@
 package com.gunzoo.shared.utils
 
-import com.metrolist.innertubex.utils.YouTubeUrlParser
 import com.gunzoo.shared.listentogether.parseListenTogetherInvitation
 import com.gunzoo.shared.settings.Settings
 import com.gunzoo.shared.ui.mobile.resolveMobileDeepLink
+import com.metrolist.innertubex.utils.YouTubeUrlParser
 import com.russhwolf.settings.MapSettings
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest

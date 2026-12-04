@@ -6,7 +6,6 @@
 
 package com.gunzoo.shared.state
 
-import com.metrolist.innertubex.InnerTube
 import com.gunzoo.shared.api.PlaylistPage
 import com.gunzoo.shared.api.SongVote
 import com.gunzoo.shared.api.YouTubeRepository
@@ -24,6 +23,7 @@ import com.gunzoo.shared.settings.ContentUndoPage
 import com.gunzoo.shared.settings.Settings
 import com.gunzoo.shared.viewmodels.LIBRARY_REFRESH_TTL_MILLIS
 import com.gunzoo.shared.youtube.logging.YtLogger
+import com.metrolist.innertubex.InnerTube
 import kotlinx.atomicfu.atomic
 import kotlinx.atomicfu.locks.ReentrantLock
 import kotlinx.atomicfu.locks.withLock

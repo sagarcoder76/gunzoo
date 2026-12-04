@@ -1,10 +1,10 @@
 package com.gunzoo.shared.playback
 
+import com.gunzoo.shared.youtube.playback.PlaybackResource
 import com.metrolist.innertubex.sabr.ExperimentalSabrApi
 import com.metrolist.innertubex.sabr.SabrAudioStream
 import com.metrolist.innertubex.sabr.SabrChunk
 import com.metrolist.innertubex.sabr.SabrResponseDiagnostics
-import com.gunzoo.shared.youtube.playback.PlaybackResource
 import io.ktor.client.HttpClient
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive

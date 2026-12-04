@@ -9,9 +9,9 @@ package com.gunzoo.shared.ui.components.lyrics
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.style.TextAlign
-import com.materialkolor.quantize.QuantizerCelebi
 import com.gunzoo.shared.model.LyricsEntry
 import com.gunzoo.shared.ui.theme.toHsv
+import com.materialkolor.quantize.QuantizerCelebi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json

@@ -1,6 +1,5 @@
 package com.gunzoo.shared.ui.wrapped
 
-import com.metrolist.innertubex.extraction.AudioQuality
 import com.gunzoo.shared.model.SongItem
 import com.gunzoo.shared.playback.downloadSabrAudio
 import com.gunzoo.shared.settings.Settings
@@ -8,6 +7,7 @@ import com.gunzoo.shared.state.GlobalYouTube
 import com.gunzoo.shared.state.GlobalYouTubeRepository
 import com.gunzoo.shared.storage.downloadAudioWithRanges
 import com.gunzoo.shared.youtube.extraction.models.toContentHints
+import com.metrolist.innertubex.extraction.AudioQuality
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive

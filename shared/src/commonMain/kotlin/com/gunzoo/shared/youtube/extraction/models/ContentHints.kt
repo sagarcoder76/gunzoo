@@ -1,7 +1,5 @@
 package com.gunzoo.shared.youtube.extraction.models
 
-import com.metrolist.innertubex.extraction.ContentHints
-import com.metrolist.innertubex.extraction.strategy.PlaybackClientCatalog
 import com.gunzoo.shared.model.SongItem
 import com.gunzoo.shared.model.isLive
 import com.gunzoo.shared.model.isUploadedType
@@ -13,6 +11,8 @@ import com.gunzoo.shared.utils.getDeviceDisplayMaxVideoHeight
 import com.gunzoo.shared.youtube.playback.PlaybackBandwidthMeter
 import com.gunzoo.shared.youtube.playback.PlaybackNetworkState
 import com.gunzoo.shared.youtube.playback.PlaybackNetworkStateStore
+import com.metrolist.innertubex.extraction.ContentHints
+import com.metrolist.innertubex.extraction.strategy.PlaybackClientCatalog
 
 fun SongItem.toContentHints(wantVideo: Boolean? = null): ContentHints {
     val uploaded = isUploaded || isUploadedType(musicVideoType)

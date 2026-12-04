@@ -1,9 +1,9 @@
 package com.gunzoo.shared.api
 
-import com.metrolist.innertubex.models.YouTubeDataPage
 import com.gunzoo.shared.model.BrowsePageData
 import com.gunzoo.shared.model.HomeSection
 import com.gunzoo.shared.model.YTItem
+import com.metrolist.innertubex.models.YouTubeDataPage
 
 suspend fun loadBrowsePage(
     current: BrowsePageData,

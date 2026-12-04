@@ -1,9 +1,9 @@
 package com.gunzoo.shared.playback
 
+import com.gunzoo.shared.youtube.playback.PlaybackResource
 import com.metrolist.innertubex.extraction.AudioQuality
 import com.metrolist.innertubex.extraction.ContentHints
 import com.metrolist.innertubex.extraction.StreamResolveException
-import com.gunzoo.shared.youtube.playback.PlaybackResource
 
 internal const val IOS_OPUS_MAX_INPUT_BYTES = 32L * 1024 * 1024
 internal const val IOS_SABR_PREPARATION_TIMEOUT_MS = 120_000L

@@ -1,9 +1,9 @@
 package com.gunzoo.shared.playback.ffmpeg
 
+import com.gunzoo.shared.playback.SeekableMediaSource
 import com.metrolist.innertubex.sabr.SabrChunk
 import com.metrolist.innertubex.sabr.SabrProtocolException
 import com.metrolist.innertubex.sabr.findSabrProtocolException
-import com.gunzoo.shared.playback.SeekableMediaSource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

@@ -1,7 +1,5 @@
 package com.gunzoo.shared.playback
 
-import com.metrolist.innertubex.extraction.StreamDiagnostics
-import com.metrolist.innertubex.extraction.StreamResolveException
 import com.gunzoo.shared.model.SongItem
 import com.gunzoo.shared.utils.PLAYBACK_FAILURE_LOG_PREFIX
 import com.gunzoo.shared.utils.redactDiagnosticText
@@ -9,6 +7,8 @@ import com.gunzoo.shared.youtube.playback.PlaybackEventLog
 import com.gunzoo.shared.youtube.playback.PlaybackResource
 import com.gunzoo.shared.youtube.playback.playbackResolveSummary
 import com.gunzoo.shared.youtube.playback.shouldReportPlaybackFailure
+import com.metrolist.innertubex.extraction.StreamDiagnostics
+import com.metrolist.innertubex.extraction.StreamResolveException
 import io.sentry.Breadcrumb
 import io.sentry.Sentry
 import io.sentry.SentryAttribute

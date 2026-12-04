@@ -1,6 +1,5 @@
 package com.gunzoo.shared.api
 
-import com.metrolist.innertubex.models.response.BrowseResponse
 import com.gunzoo.shared.api.YouTubeResponseParser.bestChannelThumbnailUrl
 import com.gunzoo.shared.api.YouTubeResponseParser.cleanSubscriberCount
 import com.gunzoo.shared.api.YouTubeResponseParser.descriptionRunsToTextWithUrls
@@ -15,6 +14,7 @@ import com.gunzoo.shared.model.ArtistTiny
 import com.gunzoo.shared.model.SongItem
 import com.gunzoo.shared.settings.BlockedContent
 import com.gunzoo.shared.utils.monthlyListenersCount
+import com.metrolist.innertubex.models.response.BrowseResponse
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull

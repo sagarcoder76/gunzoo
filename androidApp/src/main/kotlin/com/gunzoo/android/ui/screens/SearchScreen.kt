@@ -89,7 +89,6 @@ import com.gunzoo.android.ui.utils.playSong
 import com.gunzoo.android.utils.copyToClipboard
 import com.gunzoo.android.utils.startActivitySafely
 import com.gunzoo.android.viewmodels.SearchViewModel
-import com.metrolist.innertubex.utils.YouTubeUrlParser
 import com.gunzoo.shared.generated.resources.Res
 import com.gunzoo.shared.generated.resources.album_link
 import com.gunzoo.shared.generated.resources.artist_link
@@ -137,6 +136,7 @@ import com.gunzoo.shared.ui.screens.searchScreenText
 import com.gunzoo.shared.utils.ShareUrls
 import com.gunzoo.shared.utils.parseYouTubeStartPositionMs
 import com.gunzoo.shared.utils.parseYouTubeUrl
+import com.metrolist.innertubex.utils.YouTubeUrlParser
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString

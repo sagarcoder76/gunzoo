@@ -1,7 +1,7 @@
 package com.gunzoo.shared.auth
 
-import com.metrolist.innertubex.models.response.AccountsListResponse
 import com.gunzoo.shared.ui.sanitizeDataSyncId
+import com.metrolist.innertubex.models.response.AccountsListResponse
 
 fun AccountsListResponse.Account.selectionDataSyncId(currentDataSyncId: String): String? =
     currentDataSyncId

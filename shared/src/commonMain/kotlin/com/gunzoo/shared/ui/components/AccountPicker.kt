@@ -22,8 +22,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.metrolist.innertubex.models.response.AccountsListResponse
 import com.gunzoo.shared.ui.components.images.AsyncImage
+import com.metrolist.innertubex.models.response.AccountsListResponse
 
 @Composable
 fun AccountPickerList(

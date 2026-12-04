@@ -1,7 +1,5 @@
 package com.gunzoo.shared.api
 
-import com.metrolist.innertubex.InnerTube
-import com.metrolist.innertubex.models.YouTubeClient
 import com.gunzoo.shared.api.YouTubeResponseParser.feedbackToken
 import com.gunzoo.shared.api.YouTubeResponseParser.findAllObjects
 import com.gunzoo.shared.api.YouTubeResponseParser.findFirstObject
@@ -32,6 +30,8 @@ import com.gunzoo.shared.settings.BlockedContent
 import com.gunzoo.shared.settings.SongBlockSnapshot
 import com.gunzoo.shared.ui.toYouTubeRequestError
 import com.gunzoo.shared.utils.Logger
+import com.metrolist.innertubex.InnerTube
+import com.metrolist.innertubex.models.YouTubeClient
 import io.ktor.client.request.get
 import io.ktor.http.isSuccess
 import kotlinx.coroutines.CancellationException

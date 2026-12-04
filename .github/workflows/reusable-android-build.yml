@@ -223,9 +223,34 @@ jobs:
             fi
           fi
           # gradle.properties caps local builds at 4 workers and 4 GiB; the CI runner has 8 vCPUs.
+          # Tee to a log so the failure-annotation step can surface the Gradle error tail inline.
           ./gradlew "${tasks[@]}" --no-daemon --max-workers="$(nproc)" \
             "-Dorg.gradle.jvmargs=-Xmx8g -XX:MaxMetaspaceSize=1g -XX:+UseParallelGC -Dfile.encoding=UTF-8" \
-            "${extra_args[@]}"
+            "${extra_args[@]}" 2>&1 | tee "${RUNNER_TEMP}/gradle-build.log"
+
+      - name: Surface Gradle failure inline
+        if: failure()
+        shell: bash
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          LOG="${RUNNER_TEMP}/gradle-build.log"
+          if [[ ! -f "$LOG" ]]; then
+            echo "no gradle build log at $LOG"; exit 0
+          fi
+          # GitHub workflow-command escaping: strip CR, percent-encode '%' in the message.
+          esc_msg() { printf '%s' "$1" | tr -d '\r' | sed 's/%/%25/g'; }
+          emit() { echo "::error title=Gradle-failure::$(esc_msg "$1")"; }
+          # Buffer candidates in priority order, then de-duplicate identical lines.
+          {
+            grep -E 'Execution failed for task' "$LOG" | head -4 | while IFS= read -r l; do emit "$l"; done
+            grep -E '^> Task .* FAILED$' "$LOG" | head -4 | while IFS= read -r l; do emit "$l"; done
+            grep -E '\.kt:[0-9]+:[0-9]+|\(standard:|lint errors' "$LOG" | head -8 | while IFS= read -r l; do emit "$l"; done
+            grep -E '^e: ' "$LOG" | head -8 | while IFS= read -r l; do emit "$l"; done
+            grep -E 'AssertionError|expected .* but was|FAILED$' "$LOG" | head -6 | while IFS= read -r l; do emit "$l"; done
+          } | awk '!seen[$0]++' | head -20
+          # Purely informational: never influence the job outcome.
+          exit 0
 
       - name: Upload lint report
         if: failure() && inputs.variant == 'debug'

@@ -1,8 +1,8 @@
 package com.gunzoo.shared.api
 
-import com.metrolist.innertubex.InnerTube
 import com.gunzoo.shared.model.SearchFilter
 import com.gunzoo.shared.settings.Settings
+import com.metrolist.innertubex.InnerTube
 import com.russhwolf.settings.MapSettings
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine

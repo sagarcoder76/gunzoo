@@ -1,8 +1,8 @@
 package com.gunzoo.shared.discord
 
 import com.gunzoo.shared.network.hasHttpTransportFailureInCauseChain
-import com.gunzoo.shared.utils.Logger
 import com.gunzoo.shared.utils.GunzooClock
+import com.gunzoo.shared.utils.Logger
 import com.gunzoo.shared.youtube.playback.PlaybackEventKind
 import com.gunzoo.shared.youtube.playback.PlaybackEventLog
 import io.ktor.client.HttpClient

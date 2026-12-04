@@ -37,8 +37,6 @@ import androidx.compose.ui.unit.dp
 import com.gunzoo.android.ui.component.Material3SettingsGroup
 import com.gunzoo.android.ui.component.Material3SettingsItem
 import com.gunzoo.android.utils.CrashHandler
-import com.metrolist.innertubex.extraction.strategy.PlaybackClientCatalog
-import com.metrolist.innertubex.extraction.strategy.PlaybackClientManifest
 import com.gunzoo.shared.generated.resources.Res
 import com.gunzoo.shared.generated.resources.cancel
 import com.gunzoo.shared.generated.resources.cd_devtools
@@ -70,6 +68,8 @@ import com.gunzoo.shared.ui.settings.CapabilityStatusKey
 import com.gunzoo.shared.ui.settings.ClientAccessKey
 import com.gunzoo.shared.ui.settings.ClientAccessLabel
 import com.gunzoo.shared.ui.settings.ClientCapabilityChips
+import com.metrolist.innertubex.extraction.strategy.PlaybackClientCatalog
+import com.metrolist.innertubex.extraction.strategy.PlaybackClientManifest
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

@@ -1,6 +1,5 @@
 package com.gunzoo.shared.state
 
-import com.metrolist.innertubex.models.YouTubeClient
 import com.gunzoo.shared.auth.YouTubeSyncState
 import com.gunzoo.shared.db.MusicDatabase
 import com.gunzoo.shared.db.syncRemoteLibraryItems
@@ -9,6 +8,7 @@ import com.gunzoo.shared.model.SongItem
 import com.gunzoo.shared.playlist.LibraryBookmarkMutations
 import com.gunzoo.shared.playlist.LibraryBookmarkSnapshot
 import com.gunzoo.shared.youtube.logging.YtLogger
+import com.metrolist.innertubex.models.YouTubeClient
 import io.ktor.http.isSuccess
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope

@@ -1,8 +1,5 @@
 package com.gunzoo.shared.youtube.playback
 
-import com.metrolist.innertubex.extraction.StreamResolveException
-import com.metrolist.innertubex.sabr.SabrFailureKind
-import com.metrolist.innertubex.sabr.findSabrProtocolException
 import com.gunzoo.shared.generated.resources.Res
 import com.gunzoo.shared.generated.resources.playback_error_age_restricted
 import com.gunzoo.shared.generated.resources.playback_error_explicit_sign_in
@@ -14,6 +11,9 @@ import com.gunzoo.shared.generated.resources.playback_error_sabr_attestation
 import com.gunzoo.shared.generated.resources.playback_error_track_unavailable
 import com.gunzoo.shared.generated.resources.playback_error_unknown
 import com.gunzoo.shared.generated.resources.playback_error_unknown_resolution
+import com.metrolist.innertubex.extraction.StreamResolveException
+import com.metrolist.innertubex.sabr.SabrFailureKind
+import com.metrolist.innertubex.sabr.findSabrProtocolException
 import org.jetbrains.compose.resources.StringResource
 
 fun Throwable.playbackErrorResource(signedIn: Boolean): StringResource {
