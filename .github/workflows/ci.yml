@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  # Main is verified once a day, which also refreshes the Gradle caches PRs read.
+  schedule:
+    - cron: '0 2 * * *'
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: Select checks
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      android: ${{ steps.paths.outputs.android }}
+      repository: ${{ steps.paths.outputs.repository }}
+      shared-only: ${{ steps.paths.outputs.shared-only }}
+    steps:
+      - name: Check out repository history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select platform checks
+        id: paths
+        uses: ./.github/actions/ci-changes
+
+  repository:
+    name: Repository checks
+    needs: changes
+    if: needs.changes.outputs.repository == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: Install script dependencies
+        run: python3 -m pip install --require-hashes -r scripts/requirements-icons.txt
+      - name: Check resource catalogs, hooks and scripts
+        run: |
+          set -euo pipefail
+          python3 scripts/check_compose_resource_escapes.py
+          python3 scripts/test_compose_resource_escapes.py
+          python3 scripts/check_translation_mechanics.py
+          python3 scripts/test_translation_mechanics.py
+          python3 scripts/test_hooks.py
+          python3 scripts/test_find_unused_strings.py
+          python3 scripts/test_generate_material_symbols.py
+          python3 -m unittest discover -s .github/tests
+      - name: Check the fork carries no upstream credentials
+        run: python3 scripts/check_no_upstream_credentials.py
+      - name: Check the fork is internally consistent
+        run: python3 scripts/check_fork_consistency.py
+
+  android:
+    name: Android
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
+    uses: ./.github/workflows/reusable-android-build.yml
+    with:
+      variant: debug
+      assemble: ${{ github.event_name != 'schedule' }}
+      cache-read-only: ${{ github.event_name == 'pull_request' }}
+    secrets:
+      KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH || secrets.KEYSTORE }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+      GRADLE_ENCRYPTION_KEY: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+      LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
+      LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}

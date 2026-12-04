@@ -1,0 +1,182 @@
+name: Nightly
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: true
+
+jobs:
+  version:
+    name: Resolve nightly version
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      value: ${{ steps.version.outputs.value }}
+      changed: ${{ steps.changed.outputs.value }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Add the commit as build metadata
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(sed -n 's/^appVersion=//p' gradle.properties)"
+          # Build metadata keeps nightlies equal to their base release in update
+          # checks, unlike a prerelease suffix. The in-app updater treats a
+          # version containing '+' as a local build and hides crash reporting,
+          # so the '+' is stripped before the commit is appended.
+          echo "value=${version%%+*}+${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"
+
+      - name: Skip a scheduled run when main has not moved
+        id: changed
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          # A draft means the last publication failed, so it must be rebuilt even for the same commit.
+          built="$(gh release view nightly --json targetCommitish,isDraft --jq 'select(.isDraft | not) | .targetCommitish' 2>/dev/null)" || built=""
+          if [[ "$EVENT_NAME" == schedule && "$built" == "$GITHUB_SHA" ]]; then
+            echo "The nightly already holds $GITHUB_SHA."
+            echo "value=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  android:
+    needs: version
+    if: needs.version.outputs.changed == 'true'
+    uses: ./.github/workflows/reusable-android-build.yml
+    permissions:
+      contents: read
+    with:
+      variant: release
+      app-version: ${{ needs.version.outputs.value }}
+      upload-artifact: true
+      artifact-name: nightly-android
+      require-signing: true
+    secrets:
+      GRADLE_ENCRYPTION_KEY: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+      KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH || secrets.KEYSTORE }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+      LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
+      LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
+
+  notes:
+    name: Write nightly notes
+    needs: [version, android]
+    if: needs.version.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Summarise commits since the published nightly
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP_VERSION: ${{ needs.version.outputs.value }}
+        run: |
+          set -euo pipefail
+          since="$(gh release view nightly --json targetCommitish --jq '.targetCommitish' 2>/dev/null)" || since=""
+          {
+            echo "Nightly $APP_VERSION."
+            echo
+            if [[ -n "$since" ]] && git cat-file -e "$since^{commit}" 2>/dev/null; then
+              echo "Changes since the previous nightly:"
+              echo
+              git log --no-merges --pretty='- %s (%h)' "$since..$GITHUB_SHA"
+            else
+              echo "First nightly for this repository; no previous build to compare against."
+            fi
+          } > nightly-notes.md
+          test -s nightly-notes.md
+
+      - name: Upload nightly notes
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: nightly-notes
+          path: nightly-notes.md
+          if-no-files-found: error
+
+  publish:
+    name: Publish nightly prerelease
+    needs: [version, notes, android]
+    if: needs.version.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download nightly notes
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: nightly-notes
+          path: artifacts/notes
+
+      - name: Download signed Android APK
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: nightly-android
+          path: artifacts/android
+
+      - name: Prepare nightly assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          apks=(artifacts/android/*.apk)
+          [[ ${#apks[@]} -eq 1 ]] || {
+            echo "Expected exactly one signed APK, found ${#apks[@]}" >&2
+            exit 1
+          }
+          test -s "${apks[0]}" || { echo "Empty nightly asset: ${apks[0]}" >&2; exit 1; }
+          # Fixed name, so latest-nightly download links never change; the in-app
+          # updater looks for Gunzoo.apk first, and the notes carry the version.
+          mkdir nightly-assets
+          cp "${apks[0]}" nightly-assets/Gunzoo.apk
+
+      - name: Publish nightly prerelease
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Keep partial uploads in a draft until the asset is present.
+          if gh release view nightly --json assets --jq '.assets[].name' > "$RUNNER_TEMP/old-nightly-assets.txt"; then
+            gh release edit nightly --draft --prerelease --latest=false
+            while IFS= read -r asset; do
+              gh release delete-asset nightly "$asset" --yes
+            done < "$RUNNER_TEMP/old-nightly-assets.txt"
+          else
+            # Only a missing tag is created here; it is never moved, so publishing pushes no ref.
+            gh release create nightly --target "$GITHUB_SHA" \
+              --title "Gunzoo Nightly" --draft --prerelease --latest=false
+          fi
+          gh release upload nightly nightly-assets/* --clobber
+          # Apps match the built commit through target_commitish, which GitHub stores apart from the tag.
+          gh release edit nightly --target "$GITHUB_SHA" \
+            --title "Gunzoo Nightly" --notes-file artifacts/notes/nightly-notes.md \
+            --draft=false --prerelease --latest=false

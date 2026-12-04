@@ -1,0 +1,70 @@
+# Notice
+
+Gunzoo is a modified work derived from Metrolist, distributed under the same licence.
+
+## Copyright
+
+Copyright (C) 2026 Metrolist Project and its contributors.
+Copyright (C) 2026 Gunzoo contributors, for the modifications described below.
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU
+General Public License as published by the Free Software Foundation, version 3. The full licence
+text is in [LICENSE](LICENSE).
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+General Public License for more details.
+
+## Derivation
+
+Gunzoo forked [Metrolist](https://github.com/MetrolistGroup/Metrolist) at appVersion 14.1.0
+(versionCode 156). Metrolist itself descends from
+[InnerTune](https://github.com/zionhuang/InnerTune).
+
+Modifications made in this repository, per GPL-3.0 section 5(a):
+
+- The product was rebranded from Metrolist to Gunzoo, including the Kotlin package namespace
+  (`com.metrolist.shared`, `com.metrolist.android` to `com.gunzoo.*`), the Android application id
+  (`com.metrolist.music` to `com.gunzoo.music`), the internal `metrolist://` URI scheme, the custom
+  intent actions and the generated Compose resource class package.
+- The desktop and iOS products were removed: the `desktopApp` and `iosApp` modules, the
+  `desktopMain`, `desktopTest`, `skikoMain`, `iosMain` and `iosTest` source sets of `shared`, and
+  the FFmpeg, ICU4J, GraalVM native-image and Kotlin/Native build machinery they required.
+- Third-party credentials that upstream compiled into the binary were externalised to build-time
+  configuration and default to empty, which disables the features that use them: the Sentry
+  crash-reporting DSN, the Sentry Gradle organisation and project slugs, and the Discord
+  application id. See [docs/fork.md](docs/fork.md).
+- The in-app updater and release badge URLs were pointed at this repository.
+- Community links to upstream's Discord and Telegram were removed from the About screen.
+- The Opus test fixture moved from `shared/src/desktopTest/resources` to
+  `shared/src/commonTest/resources`, next to the `commonTest` code that consumes it.
+
+Source files that carry a copyright header keep the upstream
+`Metrolist Project (C) 2026` notice and add a line naming Gunzoo as the modifier. Upstream's release
+history in `docs/changelog.md`, the translator credits in `docs/translation-attribution.md`, and the
+provenance records in `docs/romanization.md`, `docs/test-fixtures.md`, `docs/wrapped-research.md`
+and `docs/dependencies.md` are reproduced unmodified, because they describe what another project
+shipped and who wrote it.
+
+## Third-party notices
+
+- `shared/src/commonMain/composeResources/files/licenses/` — licence texts and provenance for
+  Glyphmind and the romanization dictionaries. `glyphmind/NOTICE.md` records that the romanization
+  rules, word alignment and Mandarin decoder come from Metrolist contributors and are GPL-3.0-only.
+  That file ships inside the app and must be kept when redistributing.
+- `opusDecoder/src/main/resources/META-INF/LICENSE-libopus.txt` — libopus, BSD-3-Clause,
+  Copyright 2001-2011 Xiph.Org Foundation and others. `opusDecoder` also vendors Media3 decoder
+  scaffolding under `androidx.media3.decoder.opus`.
+- `metroproto` (git submodule) — the Listen Together protocol schema, maintained upstream. The
+  classes generated from it keep the `com.metrolist.music.listentogether.proto` package.
+- `com.github.MetrolistGroup.innertubex` — the InnerTube client and stream extraction library,
+  resolved from JitPack. Its classes live in `com.metrolist.innertubex`.
+- `com.github.nyxiereal.glyphmind` and `com.github.MetrolistGroup.quackjs` — romanization and
+  JavaScript runtime libraries, resolved from JitPack.
+
+## Trademarks and branding
+
+Gunzoo is not affiliated with or endorsed by the Metrolist project, Google or YouTube. YouTube and
+YouTube Music are trademarks of Google LLC. The app icon and splash artwork in this repository are
+still upstream's and should be replaced before distribution; see the follow-ups in
+[README.md](README.md).
