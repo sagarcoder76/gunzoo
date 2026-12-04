@@ -1,0 +1,19 @@
+name: Build APK
+
+# On-demand debug APK with a downloadable workflow artifact. Debug builds are
+# signed with the local debug keystore, so no release signing secrets are
+# required; the artifact (a zip with the APK) appears on the run's Summary page
+# under "Artifacts". Trigger from Actions -> "Build APK" -> Run workflow.
+on:
+  workflow_dispatch:
+
+jobs:
+  android-debug:
+    name: Android debug APK
+    uses: ./.github/workflows/reusable-android-build.yml
+    secrets: inherit
+    with:
+      variant: debug
+      assemble: true
+      upload-artifact: true
+      artifact-name: gunzoo-debug-apk
